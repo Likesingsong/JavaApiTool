@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.web.WebView?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.javaapi.viewer.controller.MainController"
+            prefWidth="1280" prefHeight="820">
+
+    <top>
+        <VBox spacing="0">
+            <HBox spacing="0" alignment="CENTER_LEFT" styleClass="app-header">
+                <padding>
+                    <Insets top="0" right="0" bottom="0" left="0"/>
+                </padding>
+                <HBox spacing="12" alignment="CENTER_LEFT" styleClass="app-logo-area">
+                    <padding>
+                        <Insets top="0" right="20" bottom="0" left="20"/>
+                    </padding>
+                    <Label text="☕" styleClass="logo-icon"/>
+                    <Label text="Java API Viewer" styleClass="app-title"/>
+                </HBox>
+
+                <HBox spacing="12" alignment="CENTER_LEFT" styleClass="header-center">
+                    <padding>
+                        <Insets top="0" right="0" bottom="0" left="0"/>
+                    </padding>
+                    <ComboBox fx:id="versionComboBox" prefWidth="140" prefHeight="32" onAction="#onVersionChanged" styleClass="version-selector"/>
+                    <HBox spacing="0" alignment="CENTER_LEFT" styleClass="search-box" prefHeight="32">
+                        <Label text="🔍" styleClass="search-icon"/>
+                        <TextField fx:id="searchField" prefWidth="320" prefHeight="30" promptText="Search classes... (Ctrl+K)"
+                                   onKeyReleased="#onSearchKeyReleased" styleClass="search-input"/>
+                    </HBox>
+                </HBox>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <HBox spacing="6" alignment="CENTER_RIGHT" styleClass="header-actions">
+                    <padding>
+                        <Insets top="0" right="16" bottom="0" left="8"/>
+                    </padding>
+                    <Button text="★ Favorites" onAction="#onShowFavorites" styleClass="btn-header"/>
+                    <Button text="🌙 Theme" onAction="#onToggleTheme" styleClass="btn-header"/>
+                    <MenuButton text="☰ Menu" styleClass="btn-header menu-toggle" prefHeight="32">
+                        <items>
+                            <MenuItem text="Refresh Index" onAction="#onRefreshIndex"/>
+                            <SeparatorMenuItem/>
+                            <MenuItem text="Increase Font" onAction="#onIncreaseFont"/>
+                            <MenuItem text="Decrease Font" onAction="#onDecreaseFont"/>
+                            <SeparatorMenuItem/>
+                            <MenuItem text="Keyboard Shortcuts" onAction="#onShortcuts"/>
+                            <MenuItem text="About" onAction="#onAbout"/>
+                            <SeparatorMenuItem/>
+                            <MenuItem text="Exit" onAction="#onExit"/>
+                        </items>
+                    </MenuButton>
+                </HBox>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <SplitPane dividerPositions="0.26, 0.48" styleClass="main-split">
+            <VBox spacing="0" prefWidth="340" minWidth="260" styleClass="sidebar-panel">
+                <HBox spacing="8" alignment="CENTER_LEFT" styleClass="sidebar-header">
+                    <padding>
+                        <Insets top="12" right="12" bottom="12" left="16"/>
+                    </padding>
+                    <Label text="📦" styleClass="sidebar-icon"/>
+                    <Label text="Packages" styleClass="sidebar-title"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label fx:id="dbStatusLabel" styleClass="db-status"/>
+                </HBox>
+                <TreeView fx:id="packageTreeView" VBox.vgrow="ALWAYS" styleClass="pkg-tree"/>
+            </VBox>
+
+            <VBox spacing="0" styleClass="classes-panel">
+                <HBox spacing="8" alignment="CENTER_LEFT" styleClass="classes-header">
+                    <padding>
+                        <Insets top="12" right="12" bottom="12" left="16"/>
+                    </padding>
+                    <Label text="📋" styleClass="sidebar-icon"/>
+                    <Label fx:id="classListTitle" text="Classes" styleClass="classes-title"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label fx:id="classListCount" styleClass="count-badge"/>
+                </HBox>
+                <ListView fx:id="classListView" VBox.vgrow="ALWAYS" styleClass="class-list"/>
+            </VBox>
+
+            <VBox fx:id="detailContainer" spacing="0" styleClass="detail-panel">
+                <HBox spacing="8" alignment="CENTER_LEFT" styleClass="detail-header">
+                    <padding>
+                        <Insets top="12" right="16" bottom="12" left="16"/>
+                    </padding>
+                    <Label fx:id="detailTitle" text="Class Detail" styleClass="detail-title"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button fx:id="favoriteButton" text="☆" onAction="#onToggleFavorite" styleClass="btn-star"/>
+                    <Button text="↗ Open in Browser" onAction="#onOpenInBrowser" styleClass="btn-action"/>
+                </HBox>
+
+                <WebView fx:id="detailWebView" VBox.vgrow="ALWAYS"/>
+            </VBox>
+        </SplitPane>
+    </center>
+
+    <bottom>
+        <HBox spacing="10" alignment="CENTER_LEFT" styleClass="status-bar">
+            <padding>
+                <Insets top="6" right="16" bottom="6" left="16"/>
+            </padding>
+            <Label fx:id="bottomStatusLabel" text="Ready" styleClass="status-text"/>
+        </HBox>
+    </bottom>
+</BorderPane>
